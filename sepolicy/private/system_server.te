@@ -45,3 +45,4 @@ get_prop(system_server, bluetooth_a2dp_offload_prop)
 
 # Let system_server publish ro.boot.vbmeta.digest when missing
 set_prop(system_server, bootloader_prop)
+add_service(system_server, trickystore_cert_processor_service)

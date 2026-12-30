@@ -24,3 +24,6 @@ type refresh_rate_manager_service, system_api_service, system_server_service, se
 
 # Obscura
 type obscura_service, system_api_service, system_server_service, service_manager_type;
+
+# TrickyStore certificate post-processor (registered by system_server, used by keystore)
+type trickystore_cert_processor_service, system_server_service, service_manager_type;

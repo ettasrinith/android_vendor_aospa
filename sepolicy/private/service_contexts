@@ -27,3 +27,6 @@ refresh_rate_ext                            u:object_r:refresh_rate_manager_serv
 
 # Obscura
 obscura                                     u:object_r:obscura_service:s0
+
+# TrickyStore certificate post-processor
+trickystore_cert_processor.service          u:object_r:trickystore_cert_processor_service:s0
