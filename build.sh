@@ -269,6 +269,8 @@ case "$AOSPA_BUILD_FLAVOR" in
     *) echo "Unable to determine the build flavor"; exit 1 ;;
 esac
 AOSPA_VERSION="$(get_build_var AOSPA_VERSION)-$AOSPA_BUILD_FLAVOR"
+# The Updater looks for the real device, which can differ from the product (mi439_419 builds mi439).
+AOSPA_VERSION="${AOSPA_VERSION/-$DEVICE-/-$(get_build_var TARGET_DEVICE)-}"
 TARGET_KERNEL_OUT="$DIR_ROOT/$(get_build_var KERNEL_PREBUILT_DIR)"
 TARGET_KERNEL_VERSION="$(get_build_var TARGET_KERNEL_VERSION)"
 checkExit
