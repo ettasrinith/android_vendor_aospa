@@ -124,6 +124,9 @@ PRODUCT_SYSTEM_PROPERTIES += ro.aospa.build.flavor=$(ARCVELLE_FLAVOR)
 
 ifeq ($(ARCVELLE_FLAVOR),vanilla)
   PRODUCT_PACKAGES += ArcvelleSetupWizard arcvelle_addon_dir
+else ifeq ($(ARCVELLE_FLAVOR),gapps)
+  # Only the Arcvelle pages inside Google's wizard.
+  PRODUCT_PACKAGES += ArcvelleSetupWizardGms
 endif
 
 ifneq ($(filter vanilla gapps,$(ARCVELLE_FLAVOR)),)

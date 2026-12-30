@@ -300,6 +300,10 @@ needs_flavor_clean() {
             [[ -d "$dir/priv-app/ArcvelleSetupWizard" || -f "$dir/etc/permissions/ArcvelleSetupWizard.xml" ]]; then
             return 0
         fi
+        if [[ "$AOSPA_BUILD_FLAVOR" != gapps ]] &&
+            [[ -d "$dir/priv-app/ArcvelleSetupWizardGms" || -f "$dir/etc/permissions/ArcvelleSetupWizardGms.xml" ]]; then
+            return 0
+        fi
         if [[ "$AOSPA_BUILD_FLAVOR" == microg ]] &&
             [[ -d "$dir/priv-app/AppDataBackup" || -f "$dir/etc/permissions/privapp-permissions-appbackup.xml" ]]; then
             return 0

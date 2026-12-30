@@ -20,20 +20,18 @@ def check(entries, flavor):
     if (any(p.startswith(obsolete) for p in paths)
             or "overlay/ArcvelleSeedvaultOverlay.apk" in product):
         raise SystemExit("Stale backup components in target files")
-    vanilla = {
-        "priv-app/ArcvelleSetupWizard/ArcvelleSetupWizard.apk",
-        "etc/permissions/ArcvelleSetupWizard.xml",
+    wizards = {
+        flavor_: {f"priv-app/{name}/{name}.apk", f"etc/permissions/{name}.xml"}
+        for flavor_, name in (("vanilla", "ArcvelleSetupWizard"), ("gapps", "ArcvelleSetupWizardGms"))
     }
     local_backup = {
         "priv-app/AppDataBackup/AppDataBackup.apk",
         "etc/permissions/privapp-permissions-appbackup.xml",
     }
-    expected = set()
-    if flavor == "vanilla":
-        expected.update(vanilla)
+    expected = set(wizards.get(flavor, ()))
     if flavor in ("vanilla", "gapps"):
         expected.update(local_backup)
-    invalid = expected ^ (paths & (vanilla | local_backup))
+    invalid = expected ^ (paths & set().union(local_backup, *wizards.values()))
     if invalid:
         raise SystemExit(f"Wrong {flavor} setup or backup files: " + ", ".join(sorted(invalid)))
     if flavor != "gapps" and any(p.startswith(("priv-app/SetupWizard/",
