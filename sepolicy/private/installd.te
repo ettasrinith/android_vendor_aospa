@@ -1,0 +1,10 @@
+# Recover interrupted local backup restores on the vanilla and gapps flavors
+get_prop(installd, custom_version_prop)
+
+# Tag restored external app folders with the app's storage project ID
+allowxperm installd media_rw_data_file:dir ioctl {
+  FS_IOC_FSGETXATTR
+  FS_IOC_FSSETXATTR
+  FS_IOC_GETFLAGS
+  FS_IOC_SETFLAGS
+};
