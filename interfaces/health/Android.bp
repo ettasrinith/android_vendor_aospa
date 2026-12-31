@@ -3,32 +3,11 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 
-aidl_interface {
-    name: "vendor.lineage.health_src_disabled", // renamed: canonical copy lives in hardware/lineage/interfaces, see default/Android.bp note
-    vendor_available: true,
-    srcs: ["vendor/lineage/health/*.aidl"],
-    stability: "vintf",
-    owner: "lineage",
-
-    backend: {
-        cpp: {
-            enabled: false,
-        },
-        java: {
-            sdk_version: "module_current",
-        },
-    },
-    frozen: true,
-    versions_with_info: [
-        {
-            version: "1",
-            imports: [],
-        },
-        {
-            version: "2",
-            imports: [],
-        },
-
-    ],
-
-}
+// Removed: the canonical vendor.lineage.health aidl_interface lives in
+// hardware/lineage/interfaces (lineage-24.0), which is checked out by
+// peridot.xml. This tree carried a copy under vendor/aospa/interfaces/health;
+// it was renamed to vendor.lineage.health_src_disabled to dodge the duplicate
+// module error, but its frozen API dir (aidl_api/vendor.lineage.health) no
+// longer matched the module name, so soong failed with
+//   "API version 1 path .../aidl_api/vendor.lineage.health_src_disabled/1 does not exist"
+// The duplicate cc_binary in default/Android.bp stays renamed to *_src_disabled.
