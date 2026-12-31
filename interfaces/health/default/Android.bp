@@ -5,7 +5,7 @@
  */
 
 cc_binary {
-    name: "vendor.lineage.health-service.default",
+    name: "vendor.lineage.health-service_src_disabled", // renamed: duplicate of hardware/lineage/interfaces health-service.default (peridot.xml lineage-24.0), which also carries the ChargingControl deadline-node fix; device package resolves to that copy
     vendor: true,
     relative_install_path: "hw",
     init_rc: ["vendor.lineage.health-service.default.rc"],
